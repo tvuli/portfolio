@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tijana Vulić — Content & Production Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1624;
+    --navy-mid: #1C2740;
+    --accent: #D4A853;
+    --accent-light: #F5E6C3;
+    --off-white: #F9F7F4;
+    --warm-gray: #E8E4DE;
+    --text: #1C1C1C;
+    --text-muted: #6B6560;
+    --text-light: #9B9590;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(249, 247, 244, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    padding: 120px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 1.05;
+    color: #F9F7F4;
+    margin-bottom: 32px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(249, 247, 244, 0.65);
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: #e0b85e; transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: rgba(249, 247, 244, 0.7);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: #F9F7F4; }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: rgba(249, 247, 244, 0.5);
+    font-weight: 400;
+  }
+
+  /* ── SECTIONS ─────────────────────────────────────────── */
+  section {
+    padding: 100px 80px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-bottom: 64px;
+  }
+
+  /* ── ABOUT ─────────────────────────────────────────────── */
+  #about {
+    background: white;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1100px;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 8px;
+  }
+
+  .highlight-card {
+    background: var(--off-white);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .highlight-card .num {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .highlight-card .desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── WRITING ─────────────────────────────────────────────── */
+  #writing {
+    background: var(--off-white);
+  }
+
+  .writing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1100px;
+  }
+
+  .article-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid var(--warm-gray);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .article-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .article-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(15, 22, 36, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .article-card:hover::before { transform: scaleX(1); }
+
+  .article-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .article-tag span {
+    background: var(--accent-light);
+    color: #8B6520;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .article-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .article-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid var(--warm-gray);
+    padding-top: 16px;
+    margin-top: auto;
+  }
+
+  .article-arrow {
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* ── AUTHOR CALLOUT ─────────────────────────────────────── */
+  .author-callout {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 32px 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    max-width: 1100px;
+  }
+
+  .author-callout-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .author-callout-text p {
+    font-size: 14px;
+    color: rgba(249,247,244,0.7);
+    line-height: 1.6;
+  }
+
+  .author-callout-text strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── PRODUCTION ─────────────────────────────────────────── */
+  #production {
+    background: white;
+  }
+
+  .production-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1100px;
+    margin-bottom: 48px;
+  }
+
+  .prod-card {
+    background: var(--off-white);
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid var(--warm-gray);
+  }
+
+  .prod-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--navy);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prod-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--accent);
+  }
+
+  .prod-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .prod-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── PROJECT MGMT ─────────────────────────────────────────── */
+  #projectmgmt {
+    background: var(--off-white);
+  }
+
+  .workflow-doc {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--warm-gray);
+    overflow: hidden;
+    max-width: 1100px;
+  }
+
+  .workflow-doc-header {
+    background: var(--navy);
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .workflow-doc-header h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: white;
+  }
+
+  .doc-badge {
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .workflow-doc-body {
+    padding: 36px;
+  }
+
+  .workflow-intro {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .phase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .phase:last-child { border-bottom: none; }
+
+  .phase-label {
+    padding: 20px 24px 20px 0;
+    border-right: 1px solid var(--warm-gray);
+  }
+
+  .phase-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .phase-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .phase-time {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .phase-content {
+    padding: 20px 0 20px 28px;
+  }
+
+  .phase-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .phase-tasks li {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .phase-tasks li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .phase-tasks li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .workflow-doc-footer {
+    background: var(--off-white);
+    padding: 20px 36px;
+    display: flex;
+    gap: 32px;
+    border-top: 1px solid var(--warm-gray);
+  }
+
+  .footer-kpi {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .footer-kpi strong {
+    color: var(--navy);
+    font-weight: 600;
+    display: block;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  /* ── E-LEARNING ─────────────────────────────────────────── */
+  #elearning {
+    background: white;
+  }
+
+  .elearning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 1100px;
+  }
+
+  .elearning-card {
+    background: var(--off-white);
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid var(--warm-gray);
+  }
+
+  .elearning-card.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+    grid-column: 1 / -1;
+  }
+
+  .elearning-card.featured h3 { color: white; }
+  .elearning-card.featured p { color: rgba(249,247,244,0.65); }
+  .elearning-card.featured .el-label { color: var(--accent); }
+
+  .el-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .elearning-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .elearning-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .id-steps {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .id-step {
+    background: rgba(212,168,83,0.15);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(212,168,83,0.3);
+  }
+
+  /* ── SKILLS ─────────────────────────────────────────────── */
+  #skills {
+    background: var(--navy);
+    padding: 80px;
+  }
+
+  #skills h2 { color: white; }
+  #skills .section-label { color: var(--accent); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+  }
+
+  .skill-group {
+    padding: 28px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 12px;
+    color: rgba(249,247,244,0.7);
+    background: rgba(255,255,255,0.07);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────────── */
+  #contact {
+    background: var(--off-white);
+    text-align: center;
+    padding: 120px 80px;
+  }
+
+  #contact h2 { margin-bottom: 16px; }
+
+  .contact-desc {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--warm-gray);
+    color: var(--navy);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 16px rgba(15,22,36,0.07);
+  }
+
+  .contact-link.primary {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  .contact-link.primary:hover {
+    background: var(--navy-mid);
+    box-shadow: 0 4px 24px rgba(15,22,36,0.2);
+  }
+
+  footer {
+    background: var(--navy);
+    padding: 32px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(249,247,244,0.4);
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: rgba(249,247,244,0.7);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 72px 24px; }
+    #skills { padding: 72px 24px; }
+    #contact { padding: 72px 24px; }
+    footer { padding: 28px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .about-grid, .writing-grid, .production-grid, .elearning-grid, .skills-grid { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; }
+    .phase-label { border-right: none; border-bottom: 1px solid var(--warm-gray); padding-bottom: 12px; }
+    .phase-content { padding: 16px 0 0; }
+    .elearning-card.featured { grid-column: 1; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Tijana Vulić</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#production">Production</a></li>
+    <li><a href="#projectmgmt">Process</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-label">Content &amp; Production Specialist</div>
+    <h1>Writing that ranks.<br><em>Production</em> that ships.</h1>
+    <p class="hero-desc">
+      7+ years turning complex ideas into content that earns trust, drives organic growth, and moves through production without drama. Specialising in B2B SaaS, tech, and healthcare.
+    </p>
+    <div class="hero-cta">
+      <a href="#writing" class="btn-primary">View writing samples</a>
+      <a href="#contact" class="btn-ghost">Get in touch →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="stat-label">years in content</div>
+      </div>
+      <div>
+        <div class="stat-num">60+</div>
+        <div class="stat-label">clients served</div>
+      </div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">concurrent projects managed</div>
+      </div>
+      <div>
+        <div class="stat-num">95%</div>
+        <div class="stat-label">first-draft approval rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div>
+      <h2>Content is how I think,<br>production is how I work.</h2>
+      <div class="about-text">
+        <p>
+          I'm a Content Marketing Specialist based in Lisbon with deep roots in B2B SaaS and tech. My work lives at the intersection of <strong>editorial quality</strong>, <strong>SEO performance</strong>, and <strong>operational reliability</strong> — the three things that make content programs actually scale.
+        </p>
+        <p>
+          I've worked as a lead copywriter, content manager, and editorial lead — always staying close to the craft while building the systems that let teams work faster without cutting corners. I've developed e-learning content for SaaS products, produced newsletters that consistently hit 60% open rates, and managed content pipelines across 12 simultaneous client projects.
+        </p>
+        <p>
+          Currently expanding into video production — I'm training in Premiere Pro, After Effects, and DaVinci Resolve — because I believe the best content specialists understand the full production stack, not just the writing end of it.
+        </p>
+        <p>
+          <strong>Native-level English.</strong> Serbian and Croatian native speaker.
+        </p>
+      </div>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <div class="num">40%</div>
+        <div class="desc">Organic traffic growth delivered for key clients through SEO content strategy</div>
+      </div>
+      <div class="highlight-card">
+        <div class="num">60%</div>
+        <div class="desc">Average newsletter open rate across 6 active client newsletters (CTR 7–10%)</div>
+      </div>
+      <div class="highlight-card">
+        <div class="num">30%</div>
+        <div class="desc">Team efficiency improvement through editorial process redesign</div>
+      </div>
+      <div class="highlight-card">
+        <div class="num">18mo</div>
+        <div class="desc">Time to progress from Junior to Lead Copywriter at KD Web</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING SAMPLES -->
+<section id="writing">
+  <div class="section-label">Writing Samples</div>
+  <h2>Published work</h2>
+
+  <div class="author-callout">
+    <div class="author-callout-icon">TV</div>
+    <div class="author-callout-text">
+      <p>
+        <strong>Named expert source at KD Web.</strong> The piece below on healthcare content writing features me as the subject matter expert — interviewed, quoted, and credited as Content Manager. This is the kind of work that demonstrates both writing ability and domain authority: I didn't just produce the article, I shaped its strategic perspective.
+      </p>
+    </div>
+  </div>
+
+  <div class="writing-grid">
+
+    <a class="article-card" href="https://www.kdweb.co.uk/blog/how-to-write-healthcare-content-that-actually-converts" target="_blank" rel="noopener">
+      <div class="article-tag">
+        <span>Featured — Named Expert</span>
+      </div>
+      <h3>How to Write Healthcare Content That Actually Converts</h3>
+      <p class="article-desc">
+        A deep-dive into what makes healthcare writing different — balancing patient empathy, clinical authority, and SEO. I'm quoted throughout as KD Web's Content Manager, sharing the framework I use to structure content for anxious, high-intent readers.
+      </p>
+      <div class="article-meta">
+        <span>KD Web · Healthcare content strategy</span>
+        <span class="article-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="article-card" href="https://www.kdweb.co.uk/blog/healthcare-seo-in-the-age-of-ai" target="_blank" rel="noopener">
+      <div class="article-tag">
+        <span>SEO &amp; AI</span>
+      </div>
+      <h3>Healthcare SEO in the Age of AI: What's Changing, What Isn't, and What to Do Next</h3>
+      <p class="article-desc">
+        A strategic editorial piece examining how AI search is reshaping healthcare visibility — covering zero-click results, brand authority, and why the SEO fundamentals haven't changed as much as the noise suggests.
+      </p>
+      <div class="article-meta">
+        <span>KD Web · 2026</span>
+        <span class="article-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="article-card" href="https://www.kdweb.co.uk/blog/local-seo-for-doctors-and-specialists-a-complete-guide" target="_blank" rel="noopener">
+      <div class="article-tag">
+        <span>Long-form Guide</span>
+      </div>
+      <h3>Local SEO for Doctors and Specialists: A Complete Guide</h3>
+      <p class="article-desc">
+        A comprehensive practitioner guide structured for two audiences: doctors doing DIY local SEO and clinics ready for professional strategy. Covers Google Business Profile, NAP consistency, reviews, backlinks, and localised content.
+      </p>
+      <div class="article-meta">
+        <span>KD Web · Local SEO</span>
+        <span class="article-arrow">↗</span>
+      </div>
+    </a>
+
+    <a class="article-card" href="https://www.kdweb.co.uk/blog/how-to-run-healthcare-ppc-without-wasting-budget" target="_blank" rel="noopener">
+      <div class="article-tag">
+        <span>Technical Content</span>
+      </div>
+      <h3>How to Run Healthcare PPC Without Wasting Budget</h3>
+      <p class="article-desc">
+        A practical guide to PPC for private clinics — covering intent mapping, campaign structure, tracking, negative keywords, and the first 90 days. Written for clinic owners with commercial decision-making power, not just marketers.
+      </p>
+      <div class="article-meta">
+        <span>KD Web · PPC strategy</span>
+        <span class="article-arrow">↗</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section id="production">
+  <div class="section-label">Production & Operations</div>
+  <h2>What I bring to a production team</h2>
+  <p class="section-intro">
+    Content quality is only half the job. The other half is making sure things move — from brief to draft to published, on time, at scale, with nothing falling through.
+  </p>
+  <div class="production-grid">
+
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      <h3>Editorial writing &amp; QA</h3>
+      <p>From writing and editing scripts to proofreading video content for clarity and tone — I bring the same rigour to short-form video descriptions as I do to 3,000-word guides. 95% first-draft approval rate across all current clients.</p>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.893L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+      </div>
+      <h3>Video production support</h3>
+      <p>Currently training in Premiere Pro, After Effects, and DaVinci Resolve. Familiar with Frame.io workflows — adding production notes, managing assets, and communicating clearly with editors and motion designers.</p>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+      </div>
+      <h3>LMS &amp; CMS management</h3>
+      <p>Experience managing content across WordPress (Elementor), HubSpot CMS, Shopify, and Squarespace. Comfortable with LMS workflows — uploading, tagging, organising assets, and flagging technical issues before they reach publication.</p>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <h3>E-learning content development</h3>
+      <p>Created instructional content for Kahootz.com, a UK-based intranet software provider — structuring educational material for end-user onboarding and platform adoption. Understands the difference between content that informs and content that teaches.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT MANAGEMENT -->
+<section id="projectmgmt">
+  <div class="section-label">Process &amp; Project Management</div>
+  <h2>How I manage production</h2>
+  <p class="section-intro">
+    Below is an example of the kind of editorial workflow framework I build and maintain — designed for multi-client, multi-channel content operations where nothing can fall through.
+  </p>
+
+  <div class="workflow-doc">
+    <div class="workflow-doc-header">
+      <h3>Content Production Workflow — Multi-Client Operations</h3>
+      <span class="doc-badge">Live framework</span>
+    </div>
+    <div class="workflow-doc-body">
+      <p class="workflow-intro">
+        This framework governs content production across simultaneous client projects — from brief intake through publication and performance review. It's designed to reduce blockers, maintain quality under volume, and give stakeholders clear visibility at every stage. Currently used to manage 12 active client accounts across content, outreach, and newsletter production.
+      </p>
+
+      <div class="phase-list">
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 01</div>
+            <div class="phase-name">Brief intake</div>
+            <div class="phase-time">Day 1–2</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li><strong>Client brief review:</strong> Confirm target keyword, audience, funnel stage (top / mid / bottom), word count, tone, and internal links required</li>
+              <li><strong>SERP analysis:</strong> Review top-ranking content for the target keyword to identify gaps and differentiation opportunities</li>
+              <li><strong>E-E-A-T check:</strong> Confirm whether expert quotes, citations, or author attribution are needed for the piece type</li>
+              <li><strong>Asset checklist:</strong> Flag any images, statistics, or third-party approvals needed before writing begins</li>
+              <li><strong>Deadline confirmed</strong> and logged in project tracker (Notion/Jira) with buffer built in for review rounds</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 02</div>
+            <div class="phase-name">Content outline</div>
+            <div class="phase-time">Day 2–3</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li><strong>H2/H3 structure drafted</strong> with search intent mapped to each section (informational / navigational / transactional)</li>
+              <li><strong>Key questions identified</strong> — what is the reader asking at each point, and does the structure answer them in order?</li>
+              <li><strong>CTA placement flagged</strong> at outline stage so conversion goals are built into structure, not bolted on at the end</li>
+              <li>Outline shared with client or internal stakeholder for alignment <strong>before writing begins</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 03</div>
+            <div class="phase-name">First draft</div>
+            <div class="phase-time">Day 3–6</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li>Draft written to approved outline — <strong>no structural surprises</strong> in the first review</li>
+              <li>Internal SEO QA: keyword density, heading hierarchy, meta description, internal links, image alt text</li>
+              <li><strong>Self-edit pass</strong>: clarity, reading level, sentence length, passive voice, brand voice consistency</li>
+              <li>AI-assisted first pass for grammar and structural gaps — always followed by manual editorial review</li>
+              <li>Draft submitted with a brief cover note flagging any decisions made, open questions, or areas that may need client input</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 04</div>
+            <div class="phase-name">Review &amp; revision</div>
+            <div class="phase-time">Day 6–8</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li>Client or internal feedback collated in a <strong>single consolidated document</strong> — no scattered email threads</li>
+              <li>Revisions prioritised: factual corrections and structural changes first, tone/style last</li>
+              <li><strong>Max 2 revision rounds</strong> per piece — scope and expectations set at brief stage to prevent scope creep</li>
+              <li>All version changes tracked so nothing is accidentally removed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 05</div>
+            <div class="phase-name">Upload &amp; publish</div>
+            <div class="phase-time">Day 8–10</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li>Content uploaded to CMS or LMS per platform guidelines — formatting, heading hierarchy, metadata, tags</li>
+              <li><strong>Pre-publish checklist:</strong> title tag, meta description, canonical URL, featured image (compressed), internal and external links tested</li>
+              <li>Scheduling confirmed against content calendar — <strong>no last-minute rushes</strong></li>
+              <li>Publish confirmation sent to stakeholders with live URL</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <div class="phase-num">Phase 06</div>
+            <div class="phase-name">Performance review</div>
+            <div class="phase-time">30 / 90 days</div>
+          </div>
+          <div class="phase-content">
+            <ul class="phase-tasks">
+              <li><strong>30-day check:</strong> indexation confirmed, initial rankings logged in GSC, any technical issues flagged</li>
+              <li><strong>90-day review:</strong> traffic, engagement, and conversion data reviewed against goals</li>
+              <li>Underperforming pieces flagged for refresh — updated with new data, improved structure, or expanded coverage</li>
+              <li>Insights fed back into future brief templates to continuously improve output quality</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="workflow-doc-footer">
+      <div class="footer-kpi"><strong>Current scale</strong>12 client accounts</div>
+      <div class="footer-kpi"><strong>Approval rate</strong>95% first draft</div>
+      <div class="footer-kpi"><strong>Tools</strong>Notion · Jira · GSC · Ahrefs</div>
+      <div class="footer-kpi"><strong>Review rounds</strong>Max 2 per piece</div>
+    </div>
+  </div>
+</section>
+
+<!-- E-LEARNING -->
+<section id="elearning">
+  <div class="section-label">E-Learning &amp; Instructional Design</div>
+  <h2>Teaching people how to use things</h2>
+  <p class="section-intro">
+    Good instructional content isn't just accurate — it meets users where they are, in the order they need it, without overwhelming them.
+  </p>
+  <div class="elearning-grid">
+
+    <div class="elearning-card featured">
+      <div class="el-label">Case study</div>
+      <h3>Kahootz.com — Intranet software user education</h3>
+      <p>Developed educational content for Kahootz, a UK-based intranet and collaboration software platform. The work focused on end-user onboarding — helping non-technical users understand how to navigate, use, and get value from the platform. Content had to be clear at every level of technical confidence, structured for progressive learning, and written to reduce support ticket volume. This project developed my understanding of instructional design principles: task-based structure, plain language for complex workflows, and the difference between reference content and tutorial content.</p>
+      <div class="id-steps">
+        <span class="id-step">User needs analysis</span>
+        <span class="id-step">Task-based structure</span>
+        <span class="id-step">Plain language</span>
+        <span class="id-step">Progressive disclosure</span>
+        <span class="id-step">Onboarding flow</span>
+      </div>
+    </div>
+
+    <div class="elearning-card">
+      <div class="el-label">Approach</div>
+      <h3>How I structure educational content</h3>
+      <p>I design learning content around what the user needs to do next, not what the product does. That means starting with the learner's goal, breaking it into discrete steps, and writing each step as an action — not a concept. Good instructional writing is invisible: the user follows it without noticing the structure.</p>
+    </div>
+
+    <div class="elearning-card">
+      <div class="el-label">Transferable to Academy work</div>
+      <h3>Video scripts &amp; production notes</h3>
+      <p>My content background translates directly into scripting for educational video: clear lesson objectives, logical sequencing, and writing that works when spoken aloud. I understand how to adapt written content for a visual medium — and how to write production notes that give editors what they need without ambiguity.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Skills &amp; Tools</div>
+  <h2 style="color:white">The full stack</h2>
+  <p class="section-intro" style="color:rgba(249,247,244,0.55); margin-bottom:48px;">
+    Seven years of doing the work across content, SEO, production, and operations.
+  </p>
+  <div class="skills-grid">
+
+    <div class="skill-group">
+      <div class="skill-group-title">Content &amp; writing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SEO content strategy</span>
+        <span class="skill-tag">Copywriting</span>
+        <span class="skill-tag">Editorial leadership</span>
+        <span class="skill-tag">Proofreading</span>
+        <span class="skill-tag">Healthcare writing</span>
+        <span class="skill-tag">B2B SaaS</span>
+        <span class="skill-tag">Newsletter production</span>
+        <span class="skill-tag">Instructional design</span>
+        <span class="skill-tag">E-learning content</span>
+        <span class="skill-tag">Video scripting</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">SEO &amp; analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Ahrefs</span>
+        <span class="skill-tag">SEMrush</span>
+        <span class="skill-tag">Google Search Console</span>
+        <span class="skill-tag">Google Analytics 4</span>
+        <span class="skill-tag">Keyword research</span>
+        <span class="skill-tag">On-page optimisation</span>
+        <span class="skill-tag">SERP analysis</span>
+        <span class="skill-tag">E-E-A-T</span>
+        <span class="skill-tag">Link building</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Production &amp; tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Frame.io</span>
+        <span class="skill-tag">Premiere Pro ✦</span>
+        <span class="skill-tag">After Effects ✦</span>
+        <span class="skill-tag">DaVinci Resolve ✦</span>
+        <span class="skill-tag">WordPress</span>
+        <span class="skill-tag">HubSpot CMS</span>
+        <span class="skill-tag">LMS platforms</span>
+        <span class="skill-tag">Notion</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">ChatGPT · Claude</span>
+      </div>
+    </div>
+
+  </div>
+  <p style="font-size:12px; color:rgba(249,247,244,0.35); margin-top:20px; max-width:1100px;">✦ Currently in training</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Contact</div>
+  <h2>Let's talk</h2>
+  <p class="contact-desc">
+    Available for full-time roles and select freelance projects. Currently based in Lisbon.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:tvulic0312@gmail.com" class="contact-link primary">
+      ✉ tvulic0312@gmail.com
+    </a>
+    <a href="tel:+351910686298" class="contact-link">
+      +351 910 686 298
+    </a>
+    <a href="https://copyfol.io/v/qbqnznf9" target="_blank" rel="noopener" class="contact-link">
+      ↗ Full writing portfolio
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Tijana Vulić</span>
+  <p>Content &amp; Production Specialist · Lisbon, Portugal</p>
+</footer>
+
+</body>
+</html>
